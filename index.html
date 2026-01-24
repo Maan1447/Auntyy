@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariam | VIII.II.MMXXVI</title>
+    
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@100;300;600&family=Sacramento&family=Outfit:wght@100;400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --deep-dark: #050505;
+            --gold-glow: #e2b857;
+            --text-gray: #a0a0a0;
+        }
+
+        body {
+            background-color: var(--deep-dark);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Typography */
+        .heading-serif { font-family: 'Playfair Display', serif; }
+        .handwritten { font-family: 'Sacramento', cursive; }
+        .montserrat { font-family: 'Montserrat', sans-serif; }
+
+        /* PIN Input Styling */
+        .pin-input {
+            background: transparent;
+            border-bottom: 2px solid var(--gold-glow);
+            width: 40px;
+            text-align: center;
+            font-size: 2rem;
+            margin: 0 5px;
+            outline: none;
+            color: var(--gold-glow);
+        }
+
+        /* The Slide System */
+        .main-wrapper {
+            height: 100vh;
+            display: none;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            scrollbar-width: none;
+        }
+        .main-wrapper::-webkit-scrollbar { display: none; }
+
+        .slide {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* Portrait Frame */
+        .portrait-frame {
+            position: relative;
+            padding: 12px;
+            background: #111;
+            border: 1px solid rgba(226, 184, 87, 0.3);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+        }
+        .portrait-frame img {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        /* Letter Styling */
+        .personal-note {
+            background: #fdfdfd;
+            color: #1a1a1a;
+            padding: 40px;
+            max-width: 400px;
+            box-shadow: 15px 15px 50px rgba(0,0,0,0.5);
+            transform: rotate(1deg);
+            margin-top: -30px;
+        }
+
+        .gold-button {
+            border: 1px solid var(--gold-glow);
+            color: var(--gold-glow);
+            padding: 12px 40px;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.7rem;
+        }
+        .gold-button:hover {
+            background: var(--gold-glow);
+            color: black;
+            box-shadow: 0 0 20px rgba(226, 184, 87, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO ELEMENT -->
+    <!-- You can replace this link with any MP3 URL -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-memories.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. COUNTDOWN & PIN SCREEN -->
+    <div id="gatekeeper" class="fixed inset-0 z-[1000] bg-[#050505] flex items-center justify-center p-6">
+        <div class="text-center">
+            <h2 class="montserrat text-[10px] tracking-[0.8em] text-white/30 uppercase mb-6">Confidential Archive</h2>
+            <h1 class="heading-serif italic text-6xl md:text-8xl mb-12">For <span class="text-[#e2b857]">Mariam</span></h1>
+            
+            <!-- Countdown -->
+            <div id="countdown-timer" class="flex gap-8 justify-center mb-16">
+                <div><span id="d" class="heading-serif text-5xl">00</span><p class="text-[9px] uppercase opacity-40">Days</p></div>
+                <div><span id="h" class="heading-serif text-5xl">00</span><p class="text-[9px] uppercase opacity-40">Hours</p></div>
+                <div><span id="m" class="heading-serif text-5xl text-[#e2b857]">00</span><p class="text-[9px] uppercase opacity-40 text-[#e2b857]">Mins</p></div>
+            </div>
+
+            <!-- PIN Section (Hidden until date) -->
+            <div id="pin-section" class="hidden">
+                <p class="montserrat text-xs mb-6 opacity-60">ENTER PERSONAL ACCESS CODE</p>
+                <div class="flex justify-center mb-10">
+                    <input type="password" maxlength="1" class="pin-input" id="p1">
+                    <input type="password" maxlength="1" class="pin-input" id="p2">
+                    <input type="password" maxlength="1" class="pin-input" id="p3">
+                    <input type="password" maxlength="1" class="pin-input" id="p4">
+                </div>
+                <button onclick="verifyPin()" class="gold-button">Unlock Memory</button>
+            </div>
+            
+            <p id="lock-msg" class="heading-serif italic text-white/20 text-xl">"The stars are aligning for Feb 8th."</p>
+        </div>
+    </div>
+
+    <!-- 2. MAIN SURPRISE SLIDES -->
+    <div id="main-content" class="main-wrapper">
+        
+        <!-- Slide 1: Introduction -->
+        <section class="slide">
+            <div class="text-center">
+                <i data-lucide="sparkles" class="text-[#e2b857] w-10 h-10 mx-auto mb-8 animate-pulse"></i>
+                <h2 class="heading-serif text-6xl md:text-8xl italic mb-6">Happy Birthday, <br><span class="text-[#e2b857]">Auntyy!</span></h2>
+                <p class="montserrat font-light text-sm tracking-[0.3em] opacity-40">SCROLL DOWN FOR THE SURPRISE</p>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Picture & Note -->
+        <section class="slide">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="portrait-frame">
+                    <img src="crush.webp" alt="The Legendary Auntyy">
+                    <div class="absolute bottom-4 left-4">
+                        <p class="montserrat text-[9px] tracking-[0.2em] bg-black/50 p-2">CAPTURED: FEB 2026</p>
+                    </div>
+                </div>
+
+                <div class="personal-note">
+                    <h3 class="heading-serif text-3xl font-bold mb-4 text-black">To My Best Friend,</h3>
+                    <p class="handwritten text-2xl text-gray-800 leading-relaxed">
+                        Mariam, Ho tou ap bohot kutti but phir bhi . Thank you for being the person who knows my silence just as well as my laughter. In 2026 and every year after, I hope you remain as fearless and radiant as you are right now.bss itna hi☺️.
+                    </p>
+                    <div class="mt-8 pt-4 border-t border-black/10 text-right">
+                        <span class="montserrat text-[10px] font-bold text-black tracking-widest uppercase">Ho kutti</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: The Manifesto -->
+        <section class="slide">
+            <div class="max-w-2xl text-center px-6">
+                <h2 class="heading-serif text-4xl mb-12 italic">The Best Friend Protocol</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                    <div class="border-l border-[#e2b857] pl-6">
+                        <h4 class="montserrat text-xs font-bold text-[#e2b857] mb-2">01. THE ANCHOR</h4>
+                        <p class="text-sm opacity-50">Through the storms of life, thank you for being the one person who never lets me drift away.</p>
+                    </div>
+                    <div class="border-l border-[#e2b857] pl-6">
+                        <h4 class="montserrat text-xs font-bold text-[#e2b857] mb-2">02. THE MIRROR</h4>
+                        <p class="text-sm opacity-50">Thank you for reflecting the best version of me, even when I can't see it myself.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-24">
+                    <h1 class="heading-serif text-5xl md:text-7xl">Live <span class="text-[#e2b857]">Boldly.</span></h1>
+                    <p class="handwritten text-4xl mt-4 opacity-70">Happy Birthday, Mariam.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. COUNTDOWN SYSTEM
+        const targetDate = new Date("February 8, 2026 00:00:00").getTime();
+        
+        const countdownLoop = setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                clearInterval(countdownLoop);
+                showPinSection();
+                return;
+            }
+
+            document.getElementById('d').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById('h').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById('m').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+        }, 1000);
+
+        function showPinSection() {
+            document.getElementById('countdown-timer').style.display = 'none';
+            document.getElementById('lock-msg').style.display = 'none';
+            document.getElementById('pin-section').classList.remove('hidden');
+        }
+
+        // 2. PIN VERIFICATION
+        // YOU CAN CHANGE THE PIN HERE (Currently set to 1 2 4 3)
+        const CORRECT_PIN = "1243";
+
+        function verifyPin() {
+            const enteredPin = 
+                document.getElementById('p1').value + 
+                document.getElementById('p2').value + 
+                document.getElementById('p3').value + 
+                document.getElementById('p4').value;
+
+            if (enteredPin === CORRECT_PIN) {
+                unlockSurprise();
+            } else {
+                alert("ACCESS DENIED: Incorrect Code.");
+                document.querySelectorAll('.pin-input').forEach(i => i.value = "");
+            }
+        }
+
+        // Auto-focus next input
+        document.querySelectorAll('.pin-input').forEach((input, index, inputs) => {
+            input.addEventListener('input', () => {
+                if (input.value.length === 1 && index < inputs.length - 1) inputs[index + 1].focus();
+            });
+        });
+
+        // 3. THE REVEAL
+        function unlockSurprise() {
+            // Start Music
+            document.getElementById('bgMusic').play();
+
+            const tl = gsap.timeline();
+            tl.to("#gatekeeper", {
+                y: "-100%",
+                duration: 1.5,
+                ease: "expo.inOut",
+                onComplete: () => {
+                    document.getElementById('gatekeeper').remove();
+                    document.getElementById('main-content').style.display = 'block';
+                    confetti({
+                        particleCount: 200,
+                        spread: 70,
+                        origin: { y: 0.6 },
+                        colors: ['#e2b857', '#ffffff']
+                    });
+                }
+            });
+        }
+
+        // Parallax effect for the photo
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 45;
+            const y = (window.innerHeight / 2 - e.pageY) / 45;
+            gsap.to(".portrait-frame", { rotationY: x, rotationX: -y, duration: 1 });
+        });
+    </script>
+</body>
+</html>
