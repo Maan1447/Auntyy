@@ -3,289 +3,539 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mariam | VIII.II.MMXXVI</title>
-    
-    <!-- Premium Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@100;300;600&family=Sacramento&family=Outfit:wght@100;400&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Happy Birthday! | December 10, 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Confetti Library -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    
     <style>
         :root {
-            --deep-dark: #050505;
-            --gold-glow: #e2b857;
-            --text-gray: #a0a0a0;
+            --primary: #ff6b8b;
+            --secondary: #ffb8c6;
+            --bg-dark: #12101c;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-light: #f8f9fa;
+            --gold: #ffd166;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            background-color: var(--deep-dark);
-            color: #ffffff;
-            font-family: 'Outfit', sans-serif;
-            overflow: hidden;
-            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top right, #2a1b3d, var(--bg-dark) 65%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        /* Typography */
-        .heading-serif { font-family: 'Playfair Display', serif; }
-        .handwritten { font-family: 'Sacramento', cursive; }
-        .montserrat { font-family: 'Montserrat', sans-serif; }
+        /* Floating Particles Background */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, var(--secondary), rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, var(--gold), rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.3;
+        }
 
-        /* PIN Input Styling */
-        .pin-input {
-            background: transparent;
-            border-bottom: 2px solid var(--gold-glow);
-            width: 40px;
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
             text-align: center;
+        }
+
+        /* Hero Section */
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: rgba(255, 107, 139, 0.2);
+            border: 1px solid var(--primary);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #fff, var(--secondary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #cfc9db;
+            max-width: 600px;
+            margin: 0 auto 35px;
+        }
+
+        /* Countdown Timer */
+        .countdown-box {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 45px;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 15px 22px;
+            min-width: 85px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .time-unit span {
+            display: block;
             font-size: 2rem;
-            margin: 0 5px;
-            outline: none;
-            color: var(--gold-glow);
+            font-weight: 600;
+            color: var(--gold);
         }
 
-        /* The Slide System */
-        .main-wrapper {
-            height: 100vh;
-            display: none;
-            scroll-snap-type: y mandatory;
-            overflow-y: scroll;
-            scrollbar-width: none;
+        .time-unit small {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #b8b2c4;
         }
-        .main-wrapper::-webkit-scrollbar { display: none; }
 
-        .slide {
-            height: 100vh;
+        /* Interactive Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #ff477e);
+            color: white;
+            box-shadow: 0 6px 20px rgba(255, 107, 139, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Interactive Cake Section */
+        .cake-section {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 35px 20px;
+            margin-bottom: 60px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cake-container {
+            position: relative;
+            width: 140px;
+            height: 130px;
+            margin: 25px auto 15px;
+            cursor: pointer;
+        }
+
+        .cake-body {
+            position: absolute;
+            bottom: 0;
+            width: 140px;
+            height: 75px;
+            background: linear-gradient(to bottom, #ff8fa3, #ff4d6d);
+            border-radius: 12px 12px 6px 6px;
+            box-shadow: inset 0 -10px 0 #c9184a;
+        }
+
+        .frosting {
+            position: absolute;
+            top: 0;
             width: 100%;
-            scroll-snap-align: start;
+            height: 22px;
+            background: #fff0f3;
+            border-radius: 12px 12px 20px 20px;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 75px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 36px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, var(--gold) 5px, var(--gold) 10px);
+            border-radius: 4px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 20px;
+            background: radial-gradient(circle, #fff 10%, #ffd166 50%, #ff6b00 90%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 18px #ffd166, 0 0 30px #ff6b00;
+            animation: flicker 0.6s infinite alternate;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            100% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+        }
+
+        /* Interactive Flip Cards */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+            margin-bottom: 60px;
+        }
+
+        .flip-card {
+            height: 200px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 25px;
             display: flex;
             flex-direction: column;
-            align-items: center;
             justify-content: center;
-            padding: 2rem;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .flip-front {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+        }
+
+        .flip-front .icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .flip-back {
+            background: linear-gradient(135deg, rgba(255, 107, 139, 0.25), rgba(42, 27, 61, 0.95));
+            transform: rotateY(180deg);
+            font-size: 0.95rem;
+        }
+
+        /* Modal for Birthday Letter */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 8, 18, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: #1d182b;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            max-width: 550px;
+            width: 100%;
+            padding: 35px;
+            text-align: left;
             position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
         }
 
-        /* Portrait Frame */
-        .portrait-frame {
-            position: relative;
-            padding: 12px;
-            background: #111;
-            border: 1px solid rgba(226, 184, 87, 0.3);
-            box-shadow: 0 40px 100px rgba(0,0,0,0.9);
-        }
-        .portrait-frame img {
-            width: 300px;
-            height: 400px;
-            object-fit: cover;
-            filter: grayscale(20%) contrast(110%);
+        .close-modal {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 1.8rem;
+            cursor: pointer;
         }
 
-        /* Letter Styling */
-        .personal-note {
-            background: #fdfdfd;
-            color: #1a1a1a;
-            padding: 40px;
-            max-width: 400px;
-            box-shadow: 15px 15px 50px rgba(0,0,0,0.5);
-            transform: rotate(1deg);
-            margin-top: -30px;
+        .modal-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary);
+            margin-bottom: 15px;
         }
 
-        .gold-button {
-            border: 1px solid var(--gold-glow);
-            color: var(--gold-glow);
-            padding: 12px 40px;
-            transition: 0.4s;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            font-size: 0.7rem;
+        .modal-content p {
+            color: #e2dce8;
+            margin-bottom: 14px;
+            font-size: 0.98rem;
         }
-        .gold-button:hover {
-            background: var(--gold-glow);
-            color: black;
-            box-shadow: 0 0 20px rgba(226, 184, 87, 0.4);
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        footer {
+            color: #8b8399;
+            font-size: 0.85rem;
+            padding-bottom: 20px;
         }
     </style>
 </head>
 <body>
 
-    <!-- AUDIO ELEMENT -->
-    <!-- You can replace this link with any MP3 URL -->
-    <audio id="bgMusic" loop>
-        <source src="https://www.bensound.com/bensound-music/bensound-memories.mp3" type="audio/mpeg">
-    </audio>
+    <div class="stars"></div>
 
-    <!-- 1. COUNTDOWN & PIN SCREEN -->
-    <div id="gatekeeper" class="fixed inset-0 z-[1000] bg-[#050505] flex items-center justify-center p-6">
-        <div class="text-center">
-            <h2 class="montserrat text-[10px] tracking-[0.8em] text-white/30 uppercase mb-6">Confidential Archive</h2>
-            <h1 class="heading-serif italic text-6xl md:text-8xl mb-12">For <span class="text-[#e2b857]">Mariam</span></h1>
+    <div class="container">
+        <div class="badge">December 10, 2026</div>
+        <!-- CUSTOMIZE HER NAME HERE -->
+        <h1>Happy Birthday, Chotuuu!</h1>
+        <p class="subtitle">A little corner of the internet built just to celebrate you, your smile, and all the best moments still ahead.</p>
+
+        <!-- Live Countdown -->
+        <div class="countdown-box" id="countdown">
+            <div class="time-unit"><span id="days">00</span><small>Days</small></div>
+            <div class="time-unit"><span id="hours">00</span><small>Hours</small></div>
+            <div class="time-unit"><span id="minutes">00</span><small>Minutes</small></div>
+            <div class="time-unit"><span id="seconds">00</span><small>Seconds</small></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="launchConfetti()">🎉 Pop Confetti</button>
+            <button class="btn btn-secondary" onclick="openModal()">💌 Read Your Birthday Note</button>
+        </div>
+
+        <!-- Interactive Birthday Cake -->
+        <div class="cake-section">
+            <h2 class="section-title">Make a Wish</h2>
+            <p id="wish-text" style="color: #cfc9db; font-size: 0.95rem;">Close your eyes, make a wish, and tap the candle to blow it out!</p>
             
-            <!-- Countdown -->
-            <div id="countdown-timer" class="flex gap-8 justify-center mb-16">
-                <div><span id="d" class="heading-serif text-5xl">00</span><p class="text-[9px] uppercase opacity-40">Days</p></div>
-                <div><span id="h" class="heading-serif text-5xl">00</span><p class="text-[9px] uppercase opacity-40">Hours</p></div>
-                <div><span id="m" class="heading-serif text-5xl text-[#e2b857]">00</span><p class="text-[9px] uppercase opacity-40 text-[#e2b857]">Mins</p></div>
-            </div>
-
-            <!-- PIN Section (Hidden until date) -->
-            <div id="pin-section" class="hidden">
-                <p class="montserrat text-xs mb-6 opacity-60">ENTER PERSONAL ACCESS CODE</p>
-                <div class="flex justify-center mb-10">
-                    <input type="password" maxlength="1" class="pin-input" id="p1">
-                    <input type="password" maxlength="1" class="pin-input" id="p2">
-                    <input type="password" maxlength="1" class="pin-input" id="p3">
-                    <input type="password" maxlength="1" class="pin-input" id="p4">
+            <div class="cake-container" onclick="blowCandle()">
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
                 </div>
-                <button onclick="verifyPin()" class="gold-button">Unlock Memory</button>
+                <div class="cake-body">
+                    <div class="frosting"></div>
+                </div>
             </div>
-            
-            <p id="lock-msg" class="heading-serif italic text-white/20 text-xl">"The stars are aligning for Feb 8th."</p>
+            <button class="btn btn-secondary" id="relight-btn" style="display:none; padding: 8px 18px; font-size: 0.8rem;" onclick="relightCandle()">Relight Candle ✨</button>
+        </div>
+
+        <!-- Interactive Flip Cards -->
+        <h2 class="section-title">Tap Cards to Reveal</h2>
+        <p style="color: #cfc9db; font-size: 0.95rem;">A few reminders on your special day</p>
+
+        <div class="cards-grid">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-front">
+                        <div class="icon">✨</div>
+                        <strong>Your Vibe</strong>
+                        <small style="color:#aaa; margin-top:6px;">Tap to flip</small>
+                    </div>
+                    <div class="flip-back">
+                        <p>You effortlessly make every conversation lighter and every ordinary day way more memorable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-front">
+                        <div class="icon">🌟</div>
+                        <strong>2026 & Beyond</strong>
+                        <small style="color:#aaa; margin-top:6px;">Tap to flip</small>
+                    </div>
+                    <div class="flip-back">
+                        <p>May this new chapter bring you zero stress, endless laughter, and every single thing you've been wishing for.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-front">
+                        <div class="icon">🤍</div>
+                        <strong>Always Grateful</strong>
+                        <small style="color:#aaa; margin-top:6px;">Tap to flip</small>
+                    </div>
+                    <div class="flip-back">
+                        <p>Thank you for being someone I can always count on. Having a friend like you is genuinely rare.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>Made with good vibes for December 10, 2026</footer>
+    </div>
+
+    <!-- Secret Letter Modal -->
+    <div class="modal" id="letterModal" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <!-- CUSTOMIZE YOUR PERSONAL MESSAGE HERE -->
+            <h2>To Meerab,</h2>
+            <p>Happy Birthday! I wanted to make something a little more personal than just a regular text message.</p>
+            <p>You deserve to be celebrated today and every day. Whether we're talking about random things or sharing our best moments, you always bring the best energy around.</p>
+            <p>Keep shining, stay exactly who you are, and have the absolute best birthday!Aur Treat kab de rhii chotuuu🥳</p>
+            <p style="color: var(--gold); font-weight: 600; margin-top: 20px;">— Sul massi😊</p>
         </div>
     </div>
 
-    <!-- 2. MAIN SURPRISE SLIDES -->
-    <div id="main-content" class="main-wrapper">
-        
-        <!-- Slide 1: Introduction -->
-        <section class="slide">
-            <div class="text-center">
-                <i data-lucide="sparkles" class="text-[#e2b857] w-10 h-10 mx-auto mb-8 animate-pulse"></i>
-                <h2 class="heading-serif text-6xl md:text-8xl italic mb-6">Happy Birthday, <br><span class="text-[#e2b857]">Auntyy!</span></h2>
-                <p class="montserrat font-light text-sm tracking-[0.3em] opacity-40">SCROLL DOWN FOR THE SURPRISE</p>
-            </div>
-        </section>
-
-        <!-- Slide 2: The Picture & Note -->
-        <section class="slide">
-            <div class="flex flex-col md:flex-row items-center gap-12">
-                <div class="portrait-frame">
-                    <img src="crush.webp" alt="The Legendary Auntyy">
-                    <div class="absolute bottom-4 left-4">
-                        <p class="montserrat text-[9px] tracking-[0.2em] bg-black/50 p-2">CAPTURED: FEB 2026</p>
-                    </div>
-                </div>
-
-                <div class="personal-note">
-                    <h3 class="heading-serif text-3xl font-bold mb-4 text-black">To My Best Friend,</h3>
-                    <p class="handwritten text-2xl text-gray-800 leading-relaxed">
-                        Mariam, Ho tou ap bohot kutti but phir bhi . Thank you for being the person who knows my silence just as well as my laughter. In 2026 and every year after, I hope you remain as fearless and radiant as you are right now.bss itna hi☺️.
-                    </p>
-                    <div class="mt-8 pt-4 border-t border-black/10 text-right">
-                        <span class="montserrat text-[10px] font-bold text-black tracking-widest uppercase">Ho kutti</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 3: The Manifesto -->
-        <section class="slide">
-            <div class="max-w-2xl text-center px-6">
-                <h2 class="heading-serif text-4xl mb-12 italic">The Best Friend Protocol</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-                    <div class="border-l border-[#e2b857] pl-6">
-                        <h4 class="montserrat text-xs font-bold text-[#e2b857] mb-2">01. THE ANCHOR</h4>
-                        <p class="text-sm opacity-50">Through the storms of life, thank you for being the one person who never lets me drift away.</p>
-                    </div>
-                    <div class="border-l border-[#e2b857] pl-6">
-                        <h4 class="montserrat text-xs font-bold text-[#e2b857] mb-2">02. THE MIRROR</h4>
-                        <p class="text-sm opacity-50">Thank you for reflecting the best version of me, even when I can't see it myself.</p>
-                    </div>
-                </div>
-                
-                <div class="mt-24">
-                    <h1 class="heading-serif text-5xl md:text-7xl">Live <span class="text-[#e2b857]">Boldly.</span></h1>
-                    <p class="handwritten text-4xl mt-4 opacity-70">Happy Birthday, Mariam.</p>
-                </div>
-            </div>
-        </section>
-
-    </div>
-
     <script>
-        lucide.createIcons();
+        // Target Date: December 10, 2026 at 00:00:00
+        const targetDate = new Date("December 10, 2026 00:00:00").getTime();
+        let celebrated = false;
 
-        // 1. COUNTDOWN SYSTEM
-        const targetDate = new Date("February 8, 2026 00:00:00").getTime();
-        
-        const countdownLoop = setInterval(() => {
+        function updateCountdown() {
             const now = new Date().getTime();
-            const diff = targetDate - now;
+            const distance = targetDate - now;
 
-            if (diff <= 0) {
-                clearInterval(countdownLoop);
-                showPinSection();
+            if (distance <= 0) {
+                document.getElementById("countdown").innerHTML = 
+                    "<div class='time-unit' style='padding: 20px 35px;'><span style='font-size:1.6rem;'>🎂 It's Official — Happy Birthday! 🎉</span></div>";
+                if (!celebrated) {
+                    launchConfetti();
+                    celebrated = true;
+                }
                 return;
             }
 
-            document.getElementById('d').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
-            document.getElementById('h').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
-            document.getElementById('m').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
-        }, 1000);
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        function showPinSection() {
-            document.getElementById('countdown-timer').style.display = 'none';
-            document.getElementById('lock-msg').style.display = 'none';
-            document.getElementById('pin-section').classList.remove('hidden');
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
         }
 
-        // 2. PIN VERIFICATION
-        // YOU CAN CHANGE THE PIN HERE (Currently set to 1 2 4 3)
-        const CORRECT_PIN = "1243";
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
 
-        function verifyPin() {
-            const enteredPin = 
-                document.getElementById('p1').value + 
-                document.getElementById('p2').value + 
-                document.getElementById('p3').value + 
-                document.getElementById('p4').value;
+        // Confetti Effect
+        function launchConfetti() {
+            confetti({
+                particleCount: 90,
+                spread: 75,
+                origin: { y: 0.6 },
+                colors: ['#ff6b8b', '#ffd166', '#ffffff', '#ffb8c6']
+            });
+        }
 
-            if (enteredPin === CORRECT_PIN) {
-                unlockSurprise();
-            } else {
-                alert("ACCESS DENIED: Incorrect Code.");
-                document.querySelectorAll('.pin-input').forEach(i => i.value = "");
+        // Interactive Candle Logic
+        function blowCandle() {
+            const flame = document.getElementById("flame");
+            if (!flame.classList.contains("out")) {
+                flame.classList.add("out");
+                document.getElementById("wish-text").innerText = "✨ Wish locked in! May it come true! ✨";
+                document.getElementById("relight-btn").style.display = "inline-block";
+                launchConfetti();
             }
         }
 
-        // Auto-focus next input
-        document.querySelectorAll('.pin-input').forEach((input, index, inputs) => {
-            input.addEventListener('input', () => {
-                if (input.value.length === 1 && index < inputs.length - 1) inputs[index + 1].focus();
-            });
-        });
-
-        // 3. THE REVEAL
-        function unlockSurprise() {
-            // Start Music
-            document.getElementById('bgMusic').play();
-
-            const tl = gsap.timeline();
-            tl.to("#gatekeeper", {
-                y: "-100%",
-                duration: 1.5,
-                ease: "expo.inOut",
-                onComplete: () => {
-                    document.getElementById('gatekeeper').remove();
-                    document.getElementById('main-content').style.display = 'block';
-                    confetti({
-                        particleCount: 200,
-                        spread: 70,
-                        origin: { y: 0.6 },
-                        colors: ['#e2b857', '#ffffff']
-                    });
-                }
-            });
+        function relightCandle() {
+            document.getElementById("flame").classList.remove("out");
+            document.getElementById("wish-text").innerText = "Close your eyes, make a wish, and tap the candle to blow it out!";
+            document.getElementById("relight-btn").style.display = "none";
         }
 
-        // Parallax effect for the photo
-        document.addEventListener('mousemove', (e) => {
-            const x = (window.innerWidth / 2 - e.pageX) / 45;
-            const y = (window.innerHeight / 2 - e.pageY) / 45;
-            gsap.to(".portrait-frame", { rotationY: x, rotationX: -y, duration: 1 });
-        });
+        // Modal Controls
+        function openModal() {
+            document.getElementById("letterModal").classList.add("active");
+            launchConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById("letterModal").classList.remove("active");
+        }
+
+        function closeModalOutside(e) {
+            if (e.target.id === "letterModal") {
+                closeModal();
+            }
+        }
     </script>
 </body>
 </html>
